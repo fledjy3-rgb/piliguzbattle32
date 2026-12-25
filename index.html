@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PAXAN CASES — Открытие кейсов | Демо</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}:root{--bg:#0b0e17;--bg2:#111827;--card:#1a2233;--line:#2a344d;--gold:#f7c948;--gold2:#ffdf6b;--text:#eef2ff;--muted:#8b95b0;--blue:#4b69ff;--purple:#8847ff;--pink:#d32ce6;--red:#eb4b4b;--green:#4ade80}
+html{scroll-behavior:smooth}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text)}
+a{color:inherit;text-decoration:none}.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.demo-bar{background:linear-gradient(90deg,#f59e0b,#ef4444);text-align:center;padding:8px 12px;font-size:13px;font-weight:800;color:#fff}
+header{position:sticky;top:0;z-index:50;background:#0b0e17e6;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:66px;gap:14px}.logo{display:flex;gap:10px;align-items:center;font-weight:900;font-size:22px}.logo-mark{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--gold),#ff8a00);display:grid;place-items:center;font-size:22px}.logo b{color:var(--gold)}
+.menu{display:flex;gap:24px;color:#cbd5e1;font-size:15px}.menu a:hover{color:var(--gold)}
+.balance-box{display:flex;gap:10px;align-items:center}.balance{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 14px;font-weight:900;color:var(--gold2)}
+.btn{border:0;cursor:pointer;font-weight:800;border-radius:12px;padding:11px 18px;font-size:15px;transition:.2s;display:inline-flex;align-items:center;justify-content:center;gap:8px}.btn-gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1200}.btn-gold:hover{transform:translateY(-2px)}.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--line)}.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.hero{padding:44px 0 30px;background:radial-gradient(700px 400px at 80% 20%,#f59e0b22,transparent 60%),radial-gradient(600px 400px at 10% 30%,#8847ff22,transparent 60%),var(--bg)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}.badge{display:inline-block;background:#f7c94818;border:1px solid #f7c94855;color:var(--gold2);padding:7px 12px;border-radius:30px;font-size:13px;font-weight:700}
+h1{font-size:clamp(36px,6vw,60px);line-height:.95;margin:16px 0}h1 em{font-style:normal;background:linear-gradient(90deg,var(--gold2),#ff8a00,#ef4444);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);line-height:1.6;font-size:17px}.hero-cta{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+.hero img{width:100%;border-radius:20px;border:1px solid var(--line);box-shadow:0 30px 60px #000a}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}.stat b{color:var(--gold2);font-size:20px;display:block}.stat span{color:var(--muted);font-size:12px}
+section{padding:44px 0}h2{font-size:30px;margin-bottom:8px}h2 span{color:var(--gold)}.sec-sub{color:var(--muted);margin-bottom:22px;line-height:1.5}
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.case{background:linear-gradient(180deg,#1a2233,#121a2a);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:.25s}.case:hover{transform:translateY(-6px);border-color:#f7c94888;box-shadow:0 20px 40px #0009}
+.case-img{height:180px;display:grid;place-items:center;font-size:84px;position:relative;overflow:hidden}
+.case-img:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,#000a)}
+.case-img .emoji{filter:drop-shadow(0 12px 20px #000a);z-index:2;animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+.case-info{padding:16px}.case-info h3{font-size:19px;margin-bottom:4px}.case-info p{color:var(--muted);font-size:13px;margin-bottom:12px;line-height:1.5}
+.rarity-bar{display:flex;height:8px;border-radius:10px;overflow:hidden;margin-bottom:14px}.rarity-bar i{display:block}
+.case-row{display:flex;justify-content:space-between;align-items:center}.price{font-weight:900;color:var(--gold2);font-size:18px}
+.inv-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.skin{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;border-top:4px solid var(--blue)}
+.skin .skin-img{height:110px;display:grid;place-items:center;font-size:52px;background:linear-gradient(180deg,#ffffff10,transparent)}
+.skin .skin-info{padding:12px}.skin .skin-info b{display:block;font-size:14px;line-height:1.3}.skin .skin-info span{color:var(--muted);font-size:12px}.skin .skin-price{color:var(--gold2);font-weight:900;margin:8px 0;font-size:14px}
+.skin button{width:100%;padding:8px;border-radius:8px;border:1px solid var(--line);background:#0b0e17;color:#fff;cursor:pointer;font-weight:700}.skin button:hover{border-color:var(--gold);color:var(--gold)}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:36px;text-align:center;color:var(--muted);grid-column:1/-1}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.how div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}.how b{color:var(--gold2);font-size:20px}.how h3{margin:8px 0}.how p{color:var(--muted);line-height:1.6}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:14px;line-height:1.6;background:#070a12}
+/* roulette modal */
+.modal{position:fixed;inset:0;background:#000d;display:none;place-items:center;z-index:100;padding:16px}.modal.open{display:grid}
+.modal-box{background:#0f1524;border:1px solid var(--line);border-radius:20px;max-width:860px;width:100%;padding:22px;max-height:92vh;overflow:auto}
+.modal-box h3{text-align:center;font-size:22px;margin-bottom:6px}.modal-box .sub{text-align:center;color:var(--muted);margin-bottom:16px}
+.roulette{position:relative;background:#070a12;border:1px solid var(--line);border-radius:14px;overflow:hidden;height:170px}
+.roulette:before,.roulette:after{content:"";position:absolute;top:0;bottom:0;width:60px;z-index:5;pointer-events:none}.roulette:before{left:0;background:linear-gradient(90deg,#070a12,transparent)}.roulette:after{right:0;background:linear-gradient(-90deg,#070a12,transparent)}
+.pointer{position:absolute;left:50%;top:0;bottom:0;width:3px;background:var(--gold);z-index:6;transform:translateX(-50%);box-shadow:0 0 12px var(--gold)}
+.pointer:before{content:"▼";position:absolute;top:-2px;left:50%;transform:translateX(-50%);color:var(--gold);font-size:18px}
+.strip{display:flex;gap:8px;padding:14px 0;height:100%;will-change:transform}
+.strip-card{min-width:150px;width:150px;border-radius:12px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--blue);padding:10px;text-align:center;flex-shrink:0}
+.strip-card .ic{font-size:42px;height:64px;display:grid;place-items:center}.strip-card b{font-size:12px;display:block;line-height:1.3}.strip-card span{font-size:11px;color:var(--muted)}.strip-card .p{color:var(--gold2);font-weight:900;font-size:13px}
+.result{text-align:center;margin-top:18px;display:none}.result.show{display:block}.result .big{font-size:26px;font-weight:900;margin:8px 0}.result .skin-big{font-size:64px}
+.modal-actions{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+@media(max-width:900px){.hero-grid,.cases,.how{grid-template-columns:1fr}.inv-grid{grid-template-columns:repeat(2,1fr)}.menu{display:none}.stats{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:520px){.cases{grid-template-columns:1fr}.inv-grid{grid-template-columns:1fr 1fr}}
+</style></head><body>
+<div class="demo-bar">🎁 PAXAN CASES — демо-открытие кейсов на виртуальные кредиты <span style="background:#0008;padding:2px 8px;border-radius:20px">Не связано с Valve / CS2 • 18+</span></div>
+<header><div class="wrap nav"><a class="logo" href="#"><span class="logo-mark">📦</span><span>PAXAN <b>CASES</b></span></a>
+<nav class="menu"><a href="#cases">Кейсы</a><a href="#inventory">Инвентарь</a><a href="#how">Как играть</a></nav>
+<div class="balance-box"><div class="balance">💰 <span id="balance">1 000</span></div><button class="btn btn-ghost" onclick="refill()">+ Пополнить</button></div></div></header>
+
+<div class="hero"><div class="wrap hero-grid"><div>
+<span class="badge">🔥 Открывай кейсы • Выбивай редкие скины</span>
+<h1>Открывай кейсы<br><em>Выбивай скины</em></h1>
+<p>Крути рулетку, выбивай скины разной редкости — от синих до золотых ножей. Всё на виртуальные кредиты: открыл, выиграл, продал обратно в инвентаре и открыл ещё!</p>
+<div class="hero-cta"><a class="btn btn-gold" href="#cases">📦 Открыть кейс</a><a class="btn btn-ghost" href="#inventory">🎒 Мой инвентарь</a></div>
+<div class="stats"><div class="stat"><b>6</b><span>кейсов</span></div><div class="stat"><b>48</b><span>скинов</span></div><div class="stat"><b>×500</b><span>макс. дроп</span></div></div>
+</div><img src="case-hero.png" alt="Кейс PAXAN"></div></div>
+
+<section id="cases"><div class="wrap"><h2>Выбери <span>кейс</span></h2><p class="sec-sub">Каждый кейс — своя цена и свой дроп. Редкость скина = цвет: 🔵 синий → 🟣 фиолетовый → 🩷 розовый → 🔴 красный → 🟡 золотой нож.</p>
+<div class="cases" id="casesGrid"></div></div></section>
+
+<section id="inventory" style="background:var(--bg2)"><div class="wrap"><h2>Мой <span>инвентарь</span></h2><p class="sec-sub">Выбитые скины попадают сюда. Продай скин обратно — кредиты вернутся на баланс.</p>
+<div class="inv-grid" id="invGrid"><div class="empty">Пока пусто — открой первый кейс! 📦</div></div></div></section>
+
+<section id="how"><div class="wrap"><h2>Как <span>играть</span></h2><p class="sec-sub">Всё просто и полностью на демо-кредитах.</p>
+<div class="how"><div><b>1</b><h3>Выбери кейс</h3><p>Нажми «Открыть» на любом кейсе. Цена спишется с демо-баланса.</p></div>
+<div><b>2</b><h3>Крути рулетку</h3><p>Лента скинов крутится и останавливается на случайном скине — как в настоящем открытии кейсов.</p></div>
+<div><b>3</b><h3>Продай или оставь</h3><p>Скин упадёт в инвентарь. Продай его за кредиты и открой следующий кейс!</p></div></div></div></section>
+
+<footer><div class="wrap"><p><b style="color:#fff">PAXAN CASES</b> — демо-сайт в развлекательных целях. Не является реальным магазином скинов, не связан с Valve и Counter-Strike 2, не принимает реальные деньги и не выплачивает ничего. Все скины, названия и цены — вымышленные, для демонстрации механики открытия кейсов. Играй ответственно, 18+.</p></div></footer>
+
+<div class="modal" id="modal"><div class="modal-box">
+<h3 id="modalTitle">Открываем кейс...</h3><p class="sub" id="modalSub">Рулетка крутится — удачи!</p>
+<div class="roulette"><div class="pointer"></div><div class="strip" id="strip"></div></div>
+<div class="result" id="result"><div class="skin-big" id="resIcon">🔫</div><div style="color:var(--muted)" id="resRarity">Редкость</div><div class="big" id="resName">Скин</div><div style="color:var(--gold2);font-weight:900" id="resPrice">0 кредитов</div></div>
+<div class="modal-actions"><button class="btn btn-gold" id="againBtn" style="display:none" onclick="openAgain()">📦 Открыть ещё раз</button><button class="btn btn-ghost" onclick="closeModal()">Закрыть</button></div>
+</div></div>
+
+<script>
+const RARITY={
+ blue:{name:"Синий",color:"#4b69ff",label:"🔵"},
+ purple:{name:"Фиолетовый",color:"#8847ff",label:"🟣"},
+ pink:{name:"Розовый",color:"#d32ce6",label:"🩷"},
+ red:{name:"Красный",color:"#eb4b4b",label:"🔴"},
+ gold:{name:"Золотой нож",color:"#ffd700",label:"🟡"}
+};
+const CASES=[
+ {id:"starter",name:"Starter Case",emoji:"📦",price:50,bg:"linear-gradient(135deg,#334155,#0f172a)",desc:"Для новичков. Дешёвый кейс с шансом на фиолетовый дроп.",skins:[
+  {n:"Pistol | Cyber Ghost",r:"blue",p:15,i:"🔫"},{n:"SMG | Toxic Venom",r:"blue",p:20,i:"🔫"},{n:"Rifle | Neon Tiger",r:"blue",p:25,i:"🔫"},{n:"Shotgun | Frost Bite",r:"blue",p:18,i:"🔫"},
+  {n:"Sniper | Arctic Wolf",r:"purple",p:60,i:"🎯"},{n:"Rifle | Purple Haze",r:"purple",p:75,i:"🔫"},{n:"Pistol | Laser Grid",r:"pink",p:150,i:"🔫"},{n:"Knife | Silver Fang",r:"gold",p:500,i:"🔪"}]},
+ {id:"neon",name:"Neon Case",emoji:"💜",price:100,bg:"linear-gradient(135deg,#7c3aed,#ec4899)",desc:"Неоновые скины в стиле киберпанк. Хороший баланс цены и дропа.",skins:[
+  {n:"SMG | Neon Nights",r:"blue",p:30,i:"🔫"},{n:"Pistol | Ultraviolet",r:"blue",p:35,i:"🔫"},{n:"Rifle | Synthwave",r:"purple",p:90,i:"🔫"},{n:"Sniper | Neon Viper",r:"purple",p:110,i:"🎯"},
+  {n:"Rifle | Cyber Dragon",r:"pink",p:220,i:"🐉"},{n:"Shotgun | Plasma Storm",r:"pink",p:200,i:"🔫"},{n:"Rifle | Blood Neon",r:"red",p:450,i:"🔫"},{n:"Knife | Neon Fang",r:"gold",p:900,i:"🔪"}]},
+ {id:"dragon",name:"Dragon Case",emoji:"🐉",price:200,bg:"linear-gradient(135deg,#dc2626,#7c2d12)",desc:"Драконьи скины. Дороже, но красные и золотые дропы чаще.",skins:[
+  {n:"Rifle | Ember Scale",r:"blue",p:50,i:"🔥"},{n:"Sniper | Dragon Eye",r:"purple",p:160,i:"🎯"},{n:"Pistol | Flame Tongue",r:"purple",p:140,i:"🔫"},{n:"SMG | Ash Storm",r:"pink",p:320,i:"🔫"},
+  {n:"Rifle | Dragon Flame",r:"pink",p:380,i:"🐉"},{n:"Sniper | Inferno Wing",r:"red",p:700,i:"🎯"},{n:"Rifle | Dragon Lord",r:"red",p:850,i:"🐉"},{n:"Knife | Dragon Fang",r:"gold",p:1800,i:"🔪"}]},
+ {id:"cyber",name:"Cyber Case",emoji:"🤖",price:150,bg:"linear-gradient(135deg,#06b6d4,#1e3a8a)",desc:"Кибер-скины с голографией. Стабильный дроп для фарма кредитов.",skins:[
+  {n:"Pistol | Circuit Board",r:"blue",p:40,i:"💻"},{n:"SMG | Data Stream",r:"blue",p:45,i:"🔫"},{n:"Rifle | Holo Grid",r:"purple",p:130,i:"🔫"},{n:"Sniper | Pixel Hunter",r:"purple",p:150,i:"🎯"},
+  {n:"Rifle | Glitch Wave",r:"pink",p:300,i:"👾"},{n:"Shotgun | Laser Core",r:"pink",p:280,i:"🔫"},{n:"Rifle | Cyber Overlord",r:"red",p:600,i:"🤖"},{n:"Knife | Cyber Fang",r:"gold",p:1300,i:"🔪"}]},
+ {id:"gold",name:"Gold Case",emoji:"🟡",price:350,bg:"linear-gradient(135deg,#f59e0b,#92400e)",desc:"Золотой кейс для тех, кто любит риск. Самый дорогой дроп в игре.",skins:[
+  {n:"Pistol | Golden Touch",r:"blue",p:80,i:"🔫"},{n:"Rifle | Midas King",r:"purple",p:250,i:"👑"},{n:"Sniper | Gold Rush",r:"purple",p:280,i:"🎯"},{n:"SMG | Treasure Map",r:"pink",p:550,i:"🗺️"},
+  {n:"Rifle | Royal Gold",r:"pink",p:650,i:"👑"},{n:"Sniper | Golden Eagle",r:"red",p:1100,i:"🦅"},{n:"Rifle | Emperor",r:"red",p:1400,i:"👑"},{n:"Knife | Golden Fang",r:"gold",p:3000,i:"🔪"}]},
+ {id:"paxan",name:"PAXAN Case",emoji:"🦁",price:500,bg:"linear-gradient(135deg,#f7c948,#7c3aed)",desc:"Фирменный кейс PAXAN. Максимальный шанс на золотой нож и дроп до ×500.",skins:[
+  {n:"Pistol | PAXAN Pride",r:"blue",p:120,i:"🦁"},{n:"Rifle | Lion Heart",r:"purple",p:380,i:"🦁"},{n:"Sniper | King Hunter",r:"purple",p:420,i:"🎯"},{n:"SMG | Mane Storm",r:"pink",p:800,i:"🔫"},
+  {n:"Rifle | PAXAN Roar",r:"pink",p:950,i:"🦁"},{n:"Sniper | Apex Predator",r:"red",p:1700,i:"🎯"},{n:"Rifle | PAXAN Emperor",r:"red",p:2200,i:"👑"},{n:"Knife | PAXAN Fang",r:"gold",p:5000,i:"🔪"}]}
+];
+let balance=1000;try{const s=+localStorage.getItem("paxan_case_balance");if(s>0)balance=s}catch(e){}
+let inventory=[];try{inventory=JSON.parse(localStorage.getItem("paxan_case_inv")||"[]")}catch(e){}
+let currentCase=null,spinning=false;
+function fmt(n){return n.toLocaleString("ru-RU")}
+function save(){try{localStorage.setItem("paxan_case_balance",balance);localStorage.setItem("paxan_case_inv",JSON.stringify(inventory))}catch(e){}}
+function updateBal(){document.getElementById("balance").textContent=fmt(balance)}
+function refill(){balance+=1000;save();updateBal();alert("💰 Демо-баланс пополнен на 1 000 кредитов!")}
+function rarityBar(c){const counts={blue:0,purple:0,pink:0,red:0,gold:0};c.skins.forEach(s=>counts[s.r]++);const total=c.skins.length;
+ return `<div class="rarity-bar">${Object.entries(counts).map(([k,v])=>v?`<i style="background:${RARITY[k].color};flex:${v}"></i>`:"").join("")}</div>`}
+function renderCases(){document.getElementById("casesGrid").innerHTML=CASES.map(c=>`
+ <div class="case"><div class="case-img" style="background:${c.bg}"><span class="emoji">${c.emoji}</span></div>
+ <div class="case-info"><h3>${c.name}</h3><p>${c.desc}</p>${rarityBar(c)}
+ <div class="case-row"><span class="price">💰 ${fmt(c.price)}</span><button class="btn btn-gold" onclick="openCase('${c.id}')">Открыть</button></div></div></div>`).join("")}
+function renderInv(){const g=document.getElementById("invGrid");
+ if(!inventory.length){g.innerHTML=`<div class="empty">Пока пусто — открой первый кейс! 📦</div>`;return}
+ g.innerHTML=inventory.map((s,i)=>`<div class="skin" style="border-top-color:${RARITY[s.r].color}"><div class="skin-img">${s.i}</div><div class="skin-info"><b>${s.n}</b><span>${RARITY[s.r].label} ${RARITY[s.r].name}</span><div class="skin-price">💰 ${fmt(s.p)}</div><button onclick="sellSkin(${i})">Продать за ${fmt(s.p)}</button></div></div>`).join("")}
+function sellSkin(i){const s=inventory[i];balance+=s.p;inventory.splice(i,1);save();updateBal();renderInv()}
+function weightedPick(c){ // higher rarity = rarer
+ const weights={blue:50,purple:25,pink:15,red:7,gold:3};let total=0;c.skins.forEach(s=>total+=weights[s.r]);let r=Math.random()*total;
+ for(const s of c.skins){r-=weights[s.r];if(r<=0)return s}return c.skins[0]}
+function openCase(id){if(spinning)return;currentCase=CASES.find(c=>c.id===id);
+ if(balance<currentCase.price){alert("⚠️ Не хватает кредитов! Нажми «+ Пополнить» — это бесплатно и виртуально.");return}
+ balance-=currentCase.price;save();updateBal();startSpin()}
+function openAgain(){if(currentCase)openCase(currentCase.id)}
+function startSpin(){spinning=true;document.getElementById("modal").classList.add("open");
+ document.getElementById("modalTitle").textContent=`📦 ${currentCase.name}`;document.getElementById("modalSub").textContent="Рулетка крутится — удачи!";
+ document.getElementById("result").classList.remove("show");document.getElementById("againBtn").style.display="none";
+ const strip=document.getElementById("strip");const winSkin=weightedPick(currentCase);
+ const items=[];for(let i=0;i<50;i++)items.push(i===42?winSkin:weightedPick(currentCase));
+ strip.innerHTML=items.map(s=>`<div class="strip-card" style="border-top-color:${RARITY[s.r].color}"><div class="ic">${s.i}</div><b>${s.n}</b><span>${RARITY[s.r].label}</span><div class="p">💰 ${fmt(s.p)}</div></div>`).join("");
+ strip.style.transition="none";strip.style.transform="translateX(0)";
+ // force reflow
+ void strip.offsetWidth;
+ const cardW=158, containerW=document.querySelector(".roulette").clientWidth;
+ const target=-(42*cardW - containerW/2 + cardW/2);
+ strip.style.transition="transform 6s cubic-bezier(0.12,0.8,0.08,1)";strip.style.transform=`translateX(${target}px)`;
+ setTimeout(()=>{ // reveal
+   inventory.push(winSkin);save();renderInv();
+   document.getElementById("resIcon").textContent=winSkin.i;
+   document.getElementById("resRarity").textContent=`${RARITY[winSkin.r].label} ${RARITY[winSkin.r].name}`;
+   document.getElementById("resRarity").style.color=RARITY[winSkin.r].color;
+   document.getElementById("resName").textContent=winSkin.n;
+   document.getElementById("resPrice").textContent=`💰 ${fmt(winSkin.p)} кредитов • добавлено в инвентарь`;
+   document.getElementById("result").classList.add("show");document.getElementById("againBtn").style.display="inline-flex";
+   document.getElementById("modalSub").textContent=winSkin.r==="gold"?"🟡 ВЫБИЛ ЗОЛОТОЙ НОЖ! Поздравляем!":"Скин добавлен в инвентарь — продай его или открой ещё!";
+   spinning=false;
+ },6300)}
+function closeModal(){if(spinning)return;document.getElementById("modal").classList.remove("open")}
+document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
+renderCases();renderInv();updateBal();
+</script></body></html>
